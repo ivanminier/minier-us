@@ -2,10 +2,12 @@
 import Base from "../layouts/Base.astro";
 import {
   education,
+  highSchool,
   experience,
   capabilities,
 } from "../data/experience";
 import { laundryLink } from "../data/laundrylink";
+import { digitalMedia, reportedDate } from "../data/marketing";
 import { trinityFigures as F } from "../data/trinity";
 ---
 
@@ -31,11 +33,11 @@ import { trinityFigures as F } from "../data/trinity";
         </p>
       </div>
       <div class="actions">
-        <button class="btn" type="button" data-print>
-          Print / Save PDF
-        </button>
-        <a class="btn btn-ghost" href="/ivan-minier-resume.pdf" download>
-          Download PDF ↓
+        <a class="btn" href="/ivan-minier-resume.pdf" download>
+          Download résumé · 1 page ↓
+        </a>
+        <a class="btn btn-ghost" href="/ivan-minier-resume-cv.pdf" download>
+          Extended CV · PDF ↓
         </a>
       </div>
     </header>
@@ -46,9 +48,11 @@ import { trinityFigures as F } from "../data/trinity";
           <div class="resume-entry">
             <h3>{education.school}</h3>
             <p>
-              {education.program}
+              {education.degree}
               <br />
               {education.department}
+              <br />
+              {education.college}
               <br />
               {education.prior}
             </p>
@@ -56,15 +60,21 @@ import { trinityFigures as F } from "../data/trinity";
               {education.date} · {education.location}
             </span>
           </div>
+          <div class="resume-entry">
+            <h3>{highSchool.school}</h3>
+            <p>{highSchool.honors.join("; ")}</p>
+            <span class="date">{highSchool.date} · {highSchool.location}</span>
+          </div>
         </section>
         <section class="resume-section">
           <h2>Founder & product work</h2>
           <div class="resume-entry">
             <h3>Tideframe Labs — Founder & product builder</h3>
             <p>
-              Independent software studio in Vermont. Product direction,
-              interface design, development, release operations, documentation,
-              and support; includes AI-assisted development.
+              Independent software studio in Vermont, founded August 2026.
+              Product direction, interface design, AI-assisted development,
+              release operations, documentation, and support. Some products were
+              in development before the studio was formally founded.
             </p>
             <ul>
               <li>
@@ -78,7 +88,7 @@ import { trinityFigures as F } from "../data/trinity";
               </li>
               <li>
                 <strong>Same Minute:</strong> released focus timer with solo
-                and shared sessions on iPhone, iPad, and Apple Watch.
+                and shared sessions on iPhone, iPad, Mac, and Apple Watch.
               </li>
               <li>
                 <strong>Lineup:</strong> television player and organizer for
@@ -147,9 +157,19 @@ import { trinityFigures as F } from "../data/trinity";
             <span class="date">{laundryLink.dates} · {laundryLink.context}</span>
             <p>
               Designed and shipped a mobile-first web app for checking reported washer and dryer
-              availability across {laundryLink.coverage.rooms} UVM laundry rooms. Led product design,
-              AI-assisted development, and release verification.
+              availability across {laundryLink.coverage.rooms} campus laundry rooms and
+              {laundryLink.coverage.rooms && " "}354 machines on record. Led product design,
+              student-focused communication, a promotional flyer, AI-assisted development, and
+              release verification. Independent student project, not an official university product.
             </p>
+          </div>
+          <div class="resume-entry">
+            <h3>Digital media &amp; content creation — Creator</h3>
+            <span class="date">Since 2021</span>
+            <ul>
+              <li>Independently produced short-form video generating {digitalMedia.tiktok.likesExact.toLocaleString("en-US")}+ cumulative TikTok likes, including a video with ≈1.2 million views (reported {reportedDate}).</li>
+              <li>Filmed, edited, and published all content; no sponsorships. Builds on hooks, pacing, comedy, and organic audience engagement.</li>
+            </ul>
           </div>
         </section>
       </div>
@@ -180,8 +200,7 @@ import { trinityFigures as F } from "../data/trinity";
       </aside>
     </div>
     <p class="resume-note">
-      Ongoing campus and research-participant dates reflect the supplied résumé,
-      reviewed October 2026.
+      Social statistics are self-reported as of {reportedDate}.
     </p>
   </article>
   <script>

@@ -111,6 +111,22 @@ body[data-page-theme="contact"] {
   --body: "DM Sans", sans-serif;
   --display: "DM Sans", sans-serif;
 }
+body[data-page-theme="marketing"] {
+  --bg: #fbf1ea;
+  --ink: #2a211d;
+  --accent: #c0402f;
+  --panel: #f3e2d6;
+  --body: "Manrope", sans-serif;
+  --display: "Space Grotesk", sans-serif;
+}
+body[data-page-theme="photography"] {
+  --bg: #f2efe9;
+  --ink: #26251f;
+  --accent: #6c6a4e;
+  --panel: #e6e2d9;
+  --body: "Manrope", sans-serif;
+  --display: "Fraunces", serif;
+}
 html[data-theme="dark"] body[data-page-theme="home"] {
   --bg: #25241f;
   --ink: #f5f1e9;
@@ -184,6 +200,18 @@ html[data-theme="dark"] body[data-page-theme="contact"] {
   --ink: #f1eaf8;
   --accent: #c9b3f3;
   --panel: #40364f;
+}
+html[data-theme="dark"] body[data-page-theme="marketing"] {
+  --bg: #231a16;
+  --ink: #f8ece3;
+  --accent: #f0937f;
+  --panel: #362620;
+}
+html[data-theme="dark"] body[data-page-theme="photography"] {
+  --bg: #1d1c17;
+  --ink: #f1eee4;
+  --accent: #cbc79a;
+  --panel: #2c2a22;
 }
 a {
   color: inherit;

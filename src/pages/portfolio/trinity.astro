@@ -373,18 +373,31 @@ const pages = 11;
     color: #4a524d;
   }
   @media (max-width: 900px) {
+    .pf-deck {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     .pf-page {
       aspect-ratio: auto;
       padding: 24px 20px;
       font-size: 1rem;
+      overflow: visible;
+      max-width: 100%;
+    }
+    .pf-page img,
+    .pf-page table,
+    .pf-page figure {
+      max-width: 100%;
     }
     .pf-2,
     .pf-3,
-    .pf-cover {
+    .pf-cover,
+    .pf-kpis {
       grid-template-columns: 1fr;
     }
-    .pf-page {
-      overflow: visible;
+    .pf-cover h1 {
+      font-size: 30pt;
+      word-break: break-word;
     }
     .pf-table {
       display: block;

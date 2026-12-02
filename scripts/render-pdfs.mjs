@@ -48,10 +48,17 @@ if (pf && pf.status() === 200) {
   console.log("wrote public/ivan-minier-trinity-portfolio.pdf");
 } else console.log("skipped portfolio PDF (page not published)");
 
-await page.goto(`${base}/resume/`, { waitUntil: "networkidle" });
+// Primary one-page résumé.
+await page.goto(`${base}/resume-onepage/`, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
 await page.pdf({ path: join(ROOT, "public", "ivan-minier-resume.pdf"), format: "Letter", preferCSSPageSize: true, printBackground: true });
-console.log("wrote public/ivan-minier-resume.pdf");
+console.log("wrote public/ivan-minier-resume.pdf (one page)");
+
+// Extended CV (comprehensive).
+await page.goto(`${base}/resume/`, { waitUntil: "networkidle" });
+await page.evaluate(() => document.fonts.ready);
+await page.pdf({ path: join(ROOT, "public", "ivan-minier-resume-cv.pdf"), format: "Letter", preferCSSPageSize: true, printBackground: true });
+console.log("wrote public/ivan-minier-resume-cv.pdf");
 
 await browser.close();
 server.close();

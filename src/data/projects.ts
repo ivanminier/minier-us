@@ -149,7 +149,7 @@ export const projects: Project[] = [
     statusLabel: "On the App Store",
     studio: "tideframe",
     studioLabel: "Tideframe Labs",
-    platforms: ["iPhone", "iPad", "Mac"],
+    platforms: ["iPhone", "iPad", "Mac", "Apple Vision"],
     creator: "Ivan Minier",
     role: "Creator — product, interface, and engineering",
     officialHome: {
@@ -222,7 +222,7 @@ export const projects: Project[] = [
     statusLabel: "On the App Store",
     studio: "tideframe",
     studioLabel: "Tideframe Labs",
-    platforms: ["iPhone", "iPad", "Apple Watch"],
+    platforms: ["iPhone", "iPad", "Mac", "Apple Watch", "Apple Vision"],
     creator: "Ivan Minier",
     role: "Creator — product, interface, and engineering",
     officialHome: {

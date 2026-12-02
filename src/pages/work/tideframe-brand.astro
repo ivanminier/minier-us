@@ -1,0 +1,285 @@
+---
+import Base from "../../layouts/Base.astro";
+import { projects } from "../../data/projects";
+import { site } from "../../data/site";
+
+const products = projects.filter((p) => p.studio === "tideframe");
+// Ordered the way the studio presents them: released first, then in review.
+const order = ["modeboard", "rental-record", "same-minute", "lineup"];
+const lineup = order
+  .map((slug) => products.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const palette = [
+  { name: "Studio deep teal", hex: "#102e32", role: "Primary brand ground" },
+  { name: "Studio mint", hex: "#9bd3bf", role: "Brand accent & highlight" },
+  { name: "Modeboard blue", hex: "#2b6d93", role: "Mac utility identity" },
+  { name: "Same Minute green", hex: "#247b67", role: "Focus-timer identity" },
+  { name: "Lineup green", hex: "#1f8a6e", role: "Television identity" },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: "Tideframe Labs — Brand identity & entrepreneurship case study",
+  url: site.url + "/work/tideframe-brand",
+  creator: { "@type": "Person", name: "Ivan Minier", url: site.url },
+  about: "The brand system and founding story of Tideframe Labs, an independent Apple-platform software studio.",
+};
+---
+
+<Base
+  title="Tideframe Labs — brand & entrepreneurship — Ivan Minier"
+  theme="studio"
+  description="The brand identity and founding story of Tideframe Labs: a studio mark, an app-icon system, a color and type system, and four products I took from idea to the App Store."
+  canonical="/work/tideframe-brand"
+  image="/media/og/tideframe-brand.png"
+  imageAlt="Tideframe Labs — one studio brand across four Apple-platform products."
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="tb-hero wrap-wide">
+      <nav class="cs-crumb" aria-label="Breadcrumb">
+        <a href="/work">Work</a> <span aria-hidden="true">/</span> Tideframe Labs — brand
+      </nav>
+      <img class="tb-mark" src="/media/tideframe/mark-mono.svg" width="320" height="320" alt="Tideframe Labs studio mark" />
+      <p class="eyebrow">Brand identity &amp; entrepreneurship · Founder</p>
+      <h1>One studio, one system, four products.</h1>
+      <p class="lede">
+        I founded Tideframe Labs in August 2026 to ship focused software for
+        Apple platforms. Building a studio meant building a brand: a mark, a
+        color and type system, and an app-icon family that lets four very
+        different products still feel like they come from the same place.
+      </p>
+      <dl class="cs-facts">
+        <div><dt>Founder</dt><dd>Ivan Minier</dd></div>
+        <div><dt>Founded</dt><dd>August 2026</dd></div>
+        <div><dt>Products</dt><dd>3 released · 1 in App Review</dd></div>
+        <div><dt>My role</dt><dd>Brand, product, interface, release</dd></div>
+      </dl>
+      <p class="caption">
+        Some products were in development before the studio was formally founded;
+        their individual histories are preserved on each product page.
+      </p>
+    </header>
+
+    <section class="tb-band wrap-wide" aria-labelledby="mark">
+      <div class="tb-band-head">
+        <p class="eyebrow">The mark</p>
+        <h2 id="mark">A quiet mark for native software.</h2>
+        <p>
+          Tideframe's name is a frame around a tide — a steady container for
+          something that keeps moving. The mark is deliberately restrained so it
+          sits comfortably beside Apple's own design language rather than
+          shouting over it.
+        </p>
+      </div>
+      <div class="tb-mark-show">
+        <div class="tb-mark-tile tb-light">
+          <img src="/media/tideframe/mark.svg" width="180" height="180" alt="Tideframe Labs primary mark" />
+          <span>Primary mark</span>
+        </div>
+        <div class="tb-mark-tile tb-dark">
+          <img src="/media/tideframe/mark-mono.svg" width="180" height="180" alt="Tideframe Labs reversed mark on dark" />
+          <span>Reversed on dark</span>
+        </div>
+        <div class="tb-mark-tile tb-icon">
+          <img src="/media/tideframe/icon.webp" width="140" height="140" alt="Tideframe Labs app icon" />
+          <span>App icon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tb-band wrap-wide" aria-labelledby="color">
+      <div class="tb-band-head">
+        <p class="eyebrow">Color</p>
+        <h2 id="color">A deep-teal ground, with a color per product.</h2>
+        <p>
+          The studio lives in deep teal and mint. Each product then earns its own
+          accent — close enough to belong to the family, distinct enough to own
+          its category.
+        </p>
+      </div>
+      <ul class="tb-swatches" aria-label="Brand colors">
+        {palette.map((c) => (
+          <li>
+            <span class="tb-swatch" style={`background:${c.hex}`}></span>
+            <strong>{c.name}</strong>
+            <code>{c.hex}</code>
+            <span class="tb-swatch-role">{c.role}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="tb-band wrap-wide" aria-labelledby="type">
+      <div class="tb-band-head">
+        <p class="eyebrow">Typography</p>
+        <h2 id="type">Outfit for presence, Manrope for the details.</h2>
+      </div>
+      <div class="tb-type">
+        <div class="tb-type-spec" style="font-family:'Outfit',sans-serif">
+          <span class="tb-type-label">Display · Outfit</span>
+          <span class="tb-type-big">Aa</span>
+          <span class="tb-type-sample">Native software, built in Vermont.</span>
+        </div>
+        <div class="tb-type-spec" style="font-family:'Manrope',sans-serif">
+          <span class="tb-type-label">Text · Manrope</span>
+          <span class="tb-type-big">Aa</span>
+          <span class="tb-type-sample">Clear, legible copy for product pages, release notes, and support.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tb-band wrap-wide" aria-labelledby="icons">
+      <div class="tb-band-head">
+        <p class="eyebrow">App-icon system</p>
+        <h2 id="icons">Four icons, one family.</h2>
+        <p>
+          Every product gets a rounded-square icon with a single strong idea and
+          its own accent. Side by side, they read as a set.
+        </p>
+      </div>
+      <ul class="tb-icons" aria-label="App icons">
+        {lineup.map((p) => (
+          <li>
+            <img src={p.icon} width="128" height="128" alt={`${p.shortName} app icon`} loading="lazy" />
+            <strong>{p.shortName}</strong>
+            <span>{p.category}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="tb-band wrap-wide" aria-labelledby="products">
+      <div class="tb-band-head">
+        <p class="eyebrow">Product identities</p>
+        <h2 id="products">From idea to the App Store, four times.</h2>
+        <p>
+          The real test of a studio brand is whether it survives contact with
+          shipping. Each product has a distinct audience and identity, and each
+          carries AI-assisted development that I direct, test, and review.
+        </p>
+      </div>
+      <div class="tb-products">
+        {lineup.map((p) => (
+          <a class="tb-product" href={p.href} style={`--p-accent:${p.accent}`}>
+            <span class="tb-product-bar" aria-hidden="true"></span>
+            <img src={p.icon} width="64" height="64" alt="" loading="lazy" />
+            <div class="tb-product-text">
+              <p class="tb-product-status">{p.statusLabel}</p>
+              <h3>{p.shortName}</h3>
+              <p class="tb-product-line">{p.oneLiner}</p>
+              <p class="tb-product-platforms">{p.platforms.join(" · ")}</p>
+            </div>
+            <span class="tb-product-go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="tb-band wrap-wide" aria-labelledby="direction">
+      <div class="tb-band-head">
+        <p class="eyebrow">Creative direction</p>
+        <h2 id="direction">The principles underneath all of it.</h2>
+      </div>
+      <div class="tb-principles">
+        <div><h3>Native, not loud</h3><p>Every product should feel like it belongs on the platform it runs on, from the icon to the last settings screen.</p></div>
+        <div><h3>One idea per product</h3><p>A workspace switch. A rental record. A shared timer. A TV organizer. Each identity protects a single clear purpose.</p></div>
+        <div><h3>Family resemblance</h3><p>Shared type, shared geometry, and a shared restraint hold the set together across Mac, iPhone, iPad, Apple Watch, and more.</p></div>
+        <div><h3>Direct the whole thing</h3><p>Brand, interface, AI-assisted build, release operations, and support — I own the product end to end and review what ships.</p></div>
+      </div>
+    </section>
+
+    <section class="section wrap-wide tb-closing">
+      <p class="eyebrow">The entrepreneurship</p>
+      <h2>A studio is a brand you have to keep.</h2>
+      <p class="lede">
+        Starting Tideframe Labs was as much a branding and business exercise as a
+        technical one: naming it, giving it a look, and keeping that look
+        consistent while actually shipping. That's the part I find most exciting.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/tideframe">The studio &amp; products</a>
+        <a class="btn btn-ghost" href="https://tideframelabs.com" rel="noopener">tideframelabs.com ↗</a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .tb-hero { padding-block: 60px 44px; }
+  .cs-crumb { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; opacity: 0.82; margin-bottom: 1.6rem; }
+  .cs-crumb a { color: var(--accent); }
+  .tb-mark { width: 88px; height: 88px; margin-bottom: 1.4rem; }
+  .tb-hero h1 { max-width: 16ch; }
+  .cs-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem 2rem;
+    margin: 2.4rem 0 1.2rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--line);
+  }
+  .cs-facts dt { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.62; margin-bottom: 0.3rem; }
+  .cs-facts dd { margin: 0; font-size: 0.95rem; font-weight: 500; }
+
+  .tb-band { padding-block: 52px; border-top: 1px solid var(--line); }
+  .tb-band-head { max-width: 62ch; margin-bottom: 2.2rem; }
+  .tb-band-head h2 { margin-bottom: 0.9rem; }
+  .tb-band-head p { opacity: 0.9; }
+
+  .tb-mark-show { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+  .tb-mark-tile {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+    aspect-ratio: 4 / 3; border-radius: 14px; border: 1px solid var(--line);
+  }
+  .tb-mark-tile span { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; opacity: 0.8; }
+  .tb-dark { background: #102e32; color: #e5f2eb; }
+  .tb-light { background: #f3f6f4; color: #16302e; }
+  .tb-icon { background: var(--panel); }
+  .tb-icon img { border-radius: 24px; }
+
+  .tb-swatches { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+  .tb-swatches li { display: flex; flex-direction: column; gap: 0.3rem; }
+  .tb-swatch { height: 92px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); }
+  .tb-swatches strong { font-size: 0.9rem; }
+  .tb-swatches code { font-size: 0.8rem; opacity: 0.85; font-family: "IBM Plex Mono", monospace; }
+  .tb-swatch-role { font-size: 0.75rem; opacity: 0.7; }
+
+  .tb-type { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+  .tb-type-spec { padding: 1.75rem; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.6rem; }
+  .tb-type-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+  .tb-type-big { font-size: 4.5rem; line-height: 1; font-weight: 600; }
+  .tb-type-sample { font-size: 1.05rem; opacity: 0.92; }
+
+  .tb-icons { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.5rem; }
+  .tb-icons li { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
+  .tb-icons img { width: 96px; height: 96px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+  .tb-icons strong { font-size: 0.95rem; }
+  .tb-icons span { font-size: 0.75rem; opacity: 0.75; }
+
+  .tb-products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; }
+  .tb-product {
+    display: flex; align-items: center; gap: 1.1rem; padding: 1.4rem; padding-left: 1.7rem;
+    position: relative; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; text-decoration: none;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .tb-product:hover, .tb-product:focus-visible { transform: translateY(-3px); border-color: var(--p-accent); }
+  .tb-product-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--p-accent); }
+  .tb-product img { width: 56px; height: 56px; border-radius: 13px; flex-shrink: 0; }
+  .tb-product-text { flex: 1; min-width: 0; }
+  .tb-product-status { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-accent); margin: 0 0 0.2rem; }
+  .tb-product-text h3 { margin: 0 0 0.25rem; font-size: 1.35rem; }
+  .tb-product-line { font-size: 0.86rem; opacity: 0.9; margin: 0 0 0.35rem; }
+  .tb-product-platforms { font-size: 0.74rem; opacity: 0.72; margin: 0; }
+  .tb-product-go { font-size: 1.2rem; color: var(--p-accent); flex-shrink: 0; }
+
+  .tb-principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.25rem; }
+  .tb-principles > div { padding: 1.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .tb-principles h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .tb-principles p { font-size: 0.9rem; line-height: 1.6; margin: 0; opacity: 0.9; }
+
+  .tb-closing { border-top: 1px solid var(--line); }
+</style>

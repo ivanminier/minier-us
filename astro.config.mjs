@@ -5,7 +5,9 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://minier.us",
   devToolbar: { enabled: false },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({ filter: (page) => !page.includes("/resume-onepage") }),
+  ],
   compressHTML: true,
   build: {
     inlineStylesheets: "auto",

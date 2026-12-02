@@ -1,0 +1,177 @@
+---
+/**
+ * Primary one-page downloadable résumé. Rendered to public/ivan-minier-resume.pdf by
+ * scripts/render-pdfs.mjs. Content is drawn from the same shared data as the extended CV so the
+ * two never disagree. Designed to fit a single US Letter page with readable type.
+ */
+import { education, highSchool } from "../data/experience";
+import { digitalMedia, reportedDate } from "../data/marketing";
+import { laundryLink } from "../data/laundrylink";
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ivan Minier — Résumé (one page)</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/fonts/source-serif-4.css" />
+    <link rel="stylesheet" href="/fonts/source-sans-3.css" />
+  </head>
+  <body>
+    <main class="r1">
+      <header class="r1-head">
+        <h1>Ivan Minier</h1>
+        <p class="r1-title">Public Communication student · Creative communicator &amp; marketer · Founder, Tideframe Labs</p>
+        <p class="r1-contact">
+          <a href="mailto:ivan@minier.us">ivan@minier.us</a> · minier.us · Burlington, VT ·
+          linkedin.com/in/ivanminier · github.com/ivanminier
+        </p>
+      </header>
+
+      <div class="r1-cols">
+        <div class="r1-main">
+          <section>
+            <h2>Education</h2>
+            <div class="r1-entry">
+              <div class="r1-row"><h3>{education.school}</h3><span>{education.date}</span></div>
+              <p>{education.degree} — {education.department}, {education.college}. Previously studied Business Administration &amp; Marketing.</p>
+            </div>
+            <div class="r1-entry">
+              <div class="r1-row"><h3>{highSchool.school}</h3><span>{highSchool.date}</span></div>
+              <p>{highSchool.honors.join("; ")}.</p>
+            </div>
+          </section>
+
+          <section>
+            <h2>Experience</h2>
+            <div class="r1-entry">
+              <div class="r1-row"><h3>Summer Conference Assistant — UVM University Events Services</h3><span>May–Aug 2025</span></div>
+              <ul>
+                <li>First point of contact for 1,000+ summer conference guests across dozens of groups, including programs of several hundred.</li>
+                <li>Managed residence-hall check-in/out and room assignments; resolved guest issues and coordinated logistics in a live-in role.</li>
+              </ul>
+            </div>
+            <div class="r1-entry">
+              <div class="r1-row"><h3>Co-Head of Marketing — Redstone Hall Council, UVM</h3><span>Aug 2023–May 2024</span></div>
+              <ul>
+                <li>Led in-person outreach for the Candygrams campaign, helping generate ~100 student sign-ups in one hour.</li>
+                <li>Supported Redstock (500+ attendees); designed the Hall Council logo, posters, and social media graphics in Canva.</li>
+              </ul>
+            </div>
+            <div class="r1-entry">
+              <div class="r1-row"><h3>Co-Head of Marketing — Accounting Club, UVM</h3><span>Sep 2025–Apr 2026</span></div>
+              <ul>
+                <li>Designed the club logo and promotional materials; assisted with Instagram and supported student recruitment.</li>
+              </ul>
+            </div>
+            <div class="r1-entry">
+              <div class="r1-row"><h3>Digital media &amp; content creation — Creator</h3><span>Since 2021</span></div>
+              <ul>
+                <li>Independently filmed, edited, and published short-form video: {digitalMedia.tiktok.likesExact.toLocaleString("en-US")}+ cumulative TikTok likes, including a ~1.2M-view video (reported {reportedDate}).</li>
+              </ul>
+            </div>
+          </section>
+
+          <section>
+            <h2>Selected projects</h2>
+            <div class="r1-entry">
+              <div class="r1-row"><h3>Founder &amp; product builder — Tideframe Labs</h3><span>Aug 2026–Present</span></div>
+              <ul>
+                <li>Founded an independent Apple-platform software studio; brought three products to release and one to App Review through AI-assisted development I direct and review.</li>
+              </ul>
+            </div>
+            <div class="r1-entry">
+              <div class="r1-row"><h3>Creator — UVM LaundryLink</h3><span>May 2025–Present</span></div>
+              <ul>
+                <li>Designed and shipped an independent campus laundry web app covering {laundryLink.coverage.rooms} rooms and 354 machines; led product design, branding, and a promotional flyer.</li>
+              </ul>
+            </div>
+            <div class="r1-entry">
+              <div class="r1-row"><h3>Originator &amp; author — Trinity Redistricting</h3><span>2026–Present</span></div>
+              <ul>
+                <li>Authored an independent, concept-stage student housing feasibility proposal, with schematic design studies. Not an official UVM plan.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <aside class="r1-aside">
+          <section>
+            <h2>Skills</h2>
+            <p class="r1-skill"><strong>Marketing &amp; comms</strong> Content &amp; social-media marketing, branding, campaign planning, student outreach, public speaking.</p>
+            <p class="r1-skill"><strong>Creative &amp; media</strong> Photography, short-form video, promotional design, visual storytelling.</p>
+            <p class="r1-skill"><strong>Tools</strong> Canva, CapCut, iMovie, Final Cut Pro, Logic Pro, Blender; Photoshop &amp; Illustrator (basic); Microsoft Office, Google Workspace, PeopleSoft.</p>
+            <p class="r1-skill"><strong>Digital products</strong> Product &amp; interface design, information architecture, Xcode, AI-assisted development, testing &amp; iteration.</p>
+          </section>
+          <section>
+            <h2>Highlights</h2>
+            <ul class="r1-highlights">
+              <li>~100 sign-ups in one hour (Candygrams)</li>
+              <li>500+ Redstock attendees</li>
+              <li>688.7K cumulative TikTok likes</li>
+              <li>1,000+ conference guests supported</li>
+              <li>3 Tideframe Labs products released</li>
+              <li>44 laundry rooms covered by LaundryLink</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Additional</h2>
+            <p class="r1-skill">Consumer research participant — Dscout (50+ studies, 2025–Present). Dining server — Wake Robin (2021–22). Childcare &amp; pet care (2017–22).</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  @page { size: letter; margin: 0; }
+  html, body { margin: 0; background: #fff; color: #1f242b; }
+  .r1 {
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-size: 10.4px;
+    line-height: 1.5;
+    width: 8.5in;
+    min-height: 11in;
+    padding: 0.6in 0.62in;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+  .r1-head { border-bottom: 2px solid #28415e; padding-bottom: 9px; margin-bottom: 13px; }
+  .r1 h1 { font-family: "Source Serif 4", serif; font-size: 27px; margin: 0; letter-spacing: -0.01em; color: #1a2330; }
+  .r1-title { font-weight: 600; margin: 3px 0 4px; font-size: 11px; color: #28415e; }
+  .r1-contact { margin: 0; font-size: 9.6px; color: #46505c; }
+  .r1-contact a { color: #28415e; text-decoration: none; }
+  .r1-cols { display: grid; grid-template-columns: 1.95fr 1fr; gap: 24px; }
+  .r1 h2 {
+    font-family: "Source Serif 4", serif;
+    font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #28415e; margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #c9d2dc;
+  }
+  .r1-main section:first-child h2, .r1-aside section:first-child h2 { margin-top: 0; }
+  .r1-entry { margin-bottom: 9px; }
+  .r1-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .r1 h3 { font-size: 10.8px; margin: 0; font-weight: 700; color: #20262e; }
+  .r1-row span { font-size: 9.2px; color: #5b6673; white-space: nowrap; font-weight: 600; }
+  .r1-entry p { margin: 1.5px 0 0; color: #3a434e; }
+  .r1 ul { margin: 3px 0 0; padding-left: 14px; }
+  .r1 li { margin-bottom: 2.5px; color: #353e48; }
+  .r1-skill { margin: 0 0 6px; color: #3a434e; }
+  .r1-skill strong { color: #20262e; display: block; font-size: 9.8px; }
+  .r1-highlights { list-style: none; padding: 0; margin: 0; }
+  .r1-highlights li { padding: 2px 0; border-bottom: 1px solid #e4e9ee; font-weight: 600; color: #28415e; }
+  @media screen {
+    body { background: #e9edf1; padding: 24px 0; }
+    .r1 { box-shadow: 0 6px 30px rgba(0,0,0,0.15); background: #fff; }
+  }
+  /* The PDF renders from the fixed 8.5in sheet; on a narrow screen reflow so the HTML
+     view never scrolls horizontally. The print/PDF output is unaffected. */
+  @media screen and (max-width: 840px) {
+    body { padding: 0; }
+    .r1 { width: 100%; min-height: 0; font-size: 12px; padding: 20px 18px; box-shadow: none; }
+    .r1-cols { grid-template-columns: 1fr; gap: 0; }
+    .r1 h1 { font-size: 24px; }
+  }
+</style>
