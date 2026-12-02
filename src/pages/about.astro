@@ -1,62 +1,86 @@
 ---
 import Base from "../layouts/Base.astro";
-import { education, experience } from "../data/experience";
+import { education, highSchool, experience } from "../data/experience";
 const timeline = experience.filter((x) => x.group !== "Additional experience");
 ---
 
 <Base
   title="About — Ivan Minier"
   theme="about"
-  description="Public Communication student, independent product builder, and founder of Tideframe Labs in Vermont."
+  description="Ivan Minier: a South Burlington–raised Public Communication student at UVM, creative communicator, independent product builder, and founder of Tideframe Labs — aiming at residential development."
 >
   <section class="about-opening wrap-wide">
     <div>
       <p class="eyebrow">About Ivan</p>
-      <h1>Making things clear is a kind of care.</h1>
+      <h1>Driven, curious, and happiest mid-project.</h1>
       <div class="about-aside">
         <strong>{education.school}</strong>
         <p>
-          {education.program}
+          {education.degree}
           <br />
-          {education.department}
+          {education.concentration}
           <br />
-          {education.date}
+          {education.college}
+          <br />
+          {education.date} · {education.start}
           <br />
           {education.prior}
+        </p>
+        <strong>{highSchool.school}</strong>
+        <p>
+          {highSchool.location}
+          <br />
+          {highSchool.honors.join("; ")}
         </p>
       </div>
     </div>
     <div>
       <p class="lede">
-        I'm Ivan Minier, a Public Communication student at the University of
-        Vermont and the founder of Tideframe Labs.
+        I'm Ivan Minier — I grew up in South Burlington, Vermont, and I study
+        Public Communication at the University of Vermont.
       </p>
       <p>
-        I work across writing, design, and software. That has meant building a Mac
-        workspace utility, designing a better way to document a rental, building an independent
-        <a href="/work/uvm-laundrylink/">laundry tracker for UVM students</a>, and writing
-        a housing proposal that readers can trace back to its sources.
+        I've been drawn to creativity and design for as long as I can remember —
+        about since I was five or six — and that never really turned off. It
+        just kept finding new outlets: photography, video, branding, and
+        eventually software and the way whole places get built. I even picked up
+        a writing award back in middle school, which was probably the first time
+        I realized making something land with people felt good.
       </p>
       <p>
-        That interest extends beyond products. I've helped promote campus
-        programs, served conference guests, and worked in dining and household
-        care. Each setting asks for attention to people, context, and the
-        details that make an experience work.
+        I came into college through business and marketing and transferred into
+        Public Communication, which fits how I actually think: start with the
+        audience, make the idea clear, and get people to act on it. I've put that
+        to work promoting campus programs — <a href="/marketing/redstone-hall-council">leading
+        outreach for Redstone Hall Council</a> — and in
+        <a href="/marketing/digital-media"> short-form video that found a real
+        audience</a>.
       </p>
       <p>
-        Lately the work has turned toward the built environment. I want to
-        become a residential real estate developer — multifamily, student
-        housing, and mixed-use — involved from the first vision through design,
-        feasibility, construction, and leasing. My independent{" "}
-        <a href="/work/trinity-redistricting">Trinity Redistricting</a> proposal
-        and the design studies I'm developing from it are where I'm learning that
-        process. I'm a student exploring the field, not a licensed architect,
-        planner, or developer.
+        I like taking on complicated problems and following them all the way
+        through. That's where <a href="/tideframe">Tideframe Labs</a>, my
+        independent software studio, comes from, and the independent
+        <a href="/work/uvm-laundrylink"> laundry tracker I built for UVM
+        students</a>. I'm genuinely interested in entrepreneurship and in
+        building things that are useful enough that people come back to them.
       </p>
       <p>
-        My software work includes AI-assisted development. I direct the product
-        and interface, organize the content, and take responsibility for
-        reviewing what I publish.
+        More and more, the thing that holds all of it together is housing. I'm
+        fascinated by residential design and the built environment, and my
+        long-term goal is residential real estate development — apartment
+        communities, student housing, and well-designed places to live. My
+        independent <a href="/work/trinity-redistricting">Trinity Redistricting</a>
+        proposal and my <a href="/photography">photography</a> are both ways I'm
+        teaching myself to look at how people actually live and ask what a better
+        version could be. I'm a student exploring the field, not a licensed
+        architect, planner, or developer.
+      </p>
+      <p>
+        My software work includes AI-assisted development: I direct the product
+        and interface, organize the content, make the decisions, and take
+        responsibility for reviewing what I publish. I'm open to internships,
+        part-time roles, freelance projects, and collaborations — especially
+        anything where I get to communicate, create, and build.
       </p>
       <a class="text-link" href="/tideframe">
         Explore Tideframe Labs
@@ -64,7 +88,7 @@ const timeline = experience.filter((x) => x.group !== "Additional experience");
     </div>
   </section>
   <section class="section wrap-wide">
-    <p class="eyebrow">Experience & leadership</p>
+    <p class="eyebrow">Experience &amp; leadership</p>
     <h2>
       Work with people,
       <br />
@@ -85,7 +109,7 @@ const timeline = experience.filter((x) => x.group !== "Additional experience");
       ))}
     </div>
     <a class="text-link" href="/resume">
-      Full résumé & capabilities ↗
+      Full résumé &amp; capabilities ↗
     </a>
   </section>
 </Base>

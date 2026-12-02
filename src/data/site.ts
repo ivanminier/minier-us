@@ -29,6 +29,7 @@ export const emails = {
 
 export const nav = [
   { label: "Work", href: "/work" },
+  { label: "Marketing", href: "/marketing" },
   { label: "Notes", href: "/ideas" },
   { label: "About", href: "/about" },
   { label: "Résumé", href: "/resume" },

@@ -2,25 +2,51 @@
 import Base from "../../layouts/Base.astro";
 import WorkCard from "../../components/WorkCard.astro";
 import { featuredProjects } from "../../data/projects";
+import { marketingProjects } from "../../data/marketing";
 ---
 
 <Base
   title="Work — Ivan Minier"
   theme="work"
-  description="Housing and development studies, Apple apps, and independent campus projects by Ivan Minier."
+  description="Marketing and communications, photography, housing and development studies, Apple apps, and independent campus projects by Ivan Minier."
 >
   <section class="page-hero wrap-wide">
-    <p class="eyebrow">Selected work / 2025–26</p>
+    <p class="eyebrow">Selected work / 2023–26</p>
     <h1>
       Built to be used.
       <br />
       Made to make sense.
     </h1>
     <p class="lede">
-      A student housing proposal, released software, and
-      campus tools. Different formats, with a shared attention to the person
-      using them.
+      Campus marketing and content, photography, a student housing proposal,
+      released software, and campus tools. Different formats, with a shared
+      attention to the person using them.
     </p>
+  </section>
+
+  <section class="wrap-wide work-group section" aria-labelledby="g-marketing">
+    <div class="work-group-head">
+      <h2 id="g-marketing">Marketing &amp; communications</h2>
+      <p>
+        Campus campaigns, short-form video, and brand identity for student
+        organizations and products. See the <a href="/marketing">full Marketing section ↗</a>.
+      </p>
+    </div>
+    <div class="st-next">
+      {marketingProjects.map((p) => (
+        <a href={p.href}><strong>{p.title}</strong><span>{p.kicker}</span></a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap-wide work-group section" aria-labelledby="g-photo">
+    <div class="work-group-head">
+      <h2 id="g-photo">Photography &amp; visual storytelling</h2>
+      <p>A photographic essay on housing and the meaning of home in Chittenden County.</p>
+    </div>
+    <div class="st-next">
+      <a href="/photography"><strong>What Makes a Home? ↗</strong><span>Visual Communication photographic essay</span></a>
+    </div>
   </section>
 
   <section class="wrap-wide work-group" aria-labelledby="g-built">
