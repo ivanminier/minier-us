@@ -69,7 +69,7 @@ import { laundryLink } from "../data/laundrylink";
             <div class="r1-entry">
               <div class="r1-row"><h3>Digital media &amp; content creation — Creator</h3><span>Since 2021</span></div>
               <ul>
-                <li>Independently filmed, edited, and published short-form video: {digitalMedia.tiktok.likesExact.toLocaleString("en-US")}+ cumulative TikTok likes, including a ~1.2M-view video (reported {reportedDate}).</li>
+                <li>Independently filmed, edited, and published short-form video: {digitalMedia.tiktok.likesRounded} cumulative TikTok likes, including a ~1.2M-view video (reported {reportedDate}).</li>
               </ul>
             </div>
           </section>
@@ -143,7 +143,7 @@ import { laundryLink } from "../data/laundrylink";
   .r1 h1 { font-family: "Source Serif 4", serif; font-size: 27px; margin: 0; letter-spacing: -0.01em; color: #1a2330; }
   .r1-title { font-weight: 600; margin: 3px 0 4px; font-size: 11px; color: #28415e; }
   .r1-contact { margin: 0; font-size: 9.6px; color: #46505c; }
-  .r1-contact a { color: #28415e; text-decoration: none; }
+  .r1-contact a { color: #28415e; text-decoration: underline; }
   .r1-cols { display: grid; grid-template-columns: 1.95fr 1fr; gap: 24px; }
   .r1 h2 {
     font-family: "Source Serif 4", serif;

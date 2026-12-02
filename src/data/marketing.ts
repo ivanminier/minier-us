@@ -11,16 +11,16 @@ export const reportedDate = "December 1, 2026";
 /** Short-form video and social audience, self-reported. Account handles are intentionally not published. */
 export const digitalMedia = {
   tiktok: {
-    likesExact: 688701,
     likesRounded: "688.7K",
     followersExact: 3364,
     followersRounded: "3.3K",
     topVideoViewsRounded: "1.2M",
     topVideoViewsExact: "~1.2 million",
-    topVideoLikesExact: 153000,
-    topVideoLikesRounded: "153K",
-    /** 153,000 ÷ ~1,200,000 ≈ 13%. A likes-to-views ratio on one video, not an overall engagement rate. */
+    topVideoLikesRounded: "152.6K",
+    /** 152,600 ÷ ~1,200,000 ≈ 13%. A likes-to-views ratio on one video, not an overall engagement rate. */
     topVideoLikesToViews: "≈13%",
+    topVideoComments: "1,620",
+    topVideoSaves: "2,317",
     startedYear: 2021,
     activeWindow: "about one month of active posting",
     category: "comedy and relatable short-form video",
@@ -28,7 +28,8 @@ export const digitalMedia = {
   instagram: {
     followersExact: 1033,
     followersRounded: "1K+",
-    topPostLikes: "≈500",
+    topPostLikes: "485",
+    topPostComments: "119",
     startedYear: 2017,
     use: "primarily personal, organic growth",
   },
@@ -39,8 +40,6 @@ export const campusCampaigns = {
   candygrams: {
     signups: "≈100",
     window: "a single hour of tabling",
-    /** 3600 s ÷ 100 ≈ 36 s. A derived average, not a measured per-person rate. */
-    derivedPace: "about one sign-up every 36 seconds",
     place: "outside a campus dining hall",
   },
   redstock: {
@@ -75,7 +74,7 @@ export const marketingMetrics = [
   {
     value: "1.2M",
     unit: "views on one video",
-    context: `≈153K likes on that video · reported ${reportedDate}`,
+    context: `152.6K likes on that video · reported ${reportedDate}`,
     source: "/marketing/digital-media",
   },
   {

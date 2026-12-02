@@ -11,6 +11,10 @@ const project = getProject("uvm-laundrylink")!;
 const notes = (await getPublishedNotes()).filter(({ data }) => data.project === project.slug);
 const [visit, ...resources] = project.links;
 const { coverage, release } = product;
+const flyers = [
+  { file: "flyer", width: 1700, height: 2200, alt: "Green and white Check before you trek flyer with a QR code for uvmlaundry.com.", caption: "Check before you trek pairs three reasons to use the tracker with a QR code and a readable URL." },
+  { file: "laundry-made-easy", width: 1587, height: 2244, alt: "Orange and black Laundry Made Easy poster with a photograph of washers, a QR code, and uvmlaundry.com.", caption: "Laundry Made Easy uses the laundry-room photograph and orange headline to make the subject clear at a glance." },
+];
 ---
 
 <Base
@@ -55,8 +59,8 @@ const { coverage, release } = product;
     <dl class="laundry-facts">
       <div><dt>Supported laundry rooms</dt><dd>{coverage.rooms}</dd></div>
       <div><dt>Residence hall buildings or complexes</dt><dd>{coverage.hallGroups}</dd></div>
-      <div><dt>Campus areas</dt><dd>{coverage.areas}</dd></div>
-      <div><dt>Installable web app</dt><dd>Free to use</dd></div>
+      <div><dt>Machines in the directory</dt><dd>{coverage.washers + coverage.dryers}</dd></div>
+      <div><dt>Washers / dryers</dt><dd>{coverage.washers} / {coverage.dryers}</dd></div>
     </dl>
   </section>
 
@@ -108,6 +112,24 @@ const { coverage, release } = product;
     <h2 id="release-heading">A maintained campus utility.</h2>
     <p>LaundryLink is deployed and feature-complete. I maintain it as an independent student project. Its coverage figures describe the room directory and public site.</p>
     <p>The <a href={release.workflow}>{release.date} release checks</a> passed {release.appTests} app tests and {release.workerTests} Worker tests. The production review covered {coverage.publicPages} canonical public pages and all {coverage.rooms} room deep links. The service page reports the latest automated feed and push configuration checks. Browser push delivery depends on the browser, device settings, and room feed.</p>
+  </section>
+
+  <section class="section wrap-wide laundry-promotion" aria-labelledby="promotion">
+    <div>
+      <h2 id="promotion">Reaching students between loads</h2>
+      <p>I made two flyers to explain LaundryLink where students might already be thinking about laundry. Both point straight to the tracker. They were designed for campus posting and were still undistributed as of December 1, 2026.</p>
+    </div>
+    <div class="laundry-flyers">
+      {flyers.map(({ file, width, height, alt, caption }) => {
+        const path = `/media/laundrylink/${file}`;
+        return (
+          <figure>
+            <ProjectMedia media={{ src: path + ".webp", srcset: `${path}-sm.webp 600w, ${path}.webp ${width}w`, width, height, alt }} sizes="(max-width: 600px) 90vw, 370px" />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        );
+      })}
+    </div>
   </section>
 
   <section class="section wrap-wide laundry-notes" aria-labelledby="notes-heading">
@@ -187,6 +209,12 @@ const { coverage, release } = product;
   .laundry-reading { border-bottom: 1px solid var(--line); }
   .laundry-story-copy { max-width: 67ch; margin-bottom: 1.75rem; }
   .laundry-release p { max-width: 68ch; }
+  .laundry-promotion { border-top: 1px solid var(--line); }
+  .laundry-promotion > div:first-child { max-width: 65ch; }
+  .laundry-flyers { display: grid; grid-template-columns: repeat(2, minmax(0, 370px)); gap: 2rem; align-items: start; }
+  .laundry-flyers figure { margin: 0; }
+  .laundry-flyers :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  @media (max-width: 600px) { .laundry-flyers { grid-template-columns: minmax(0, 370px); } }
   .laundry-notes { border-top: 1px solid var(--line); }
   .laundry-notes ul, .laundry-resources { list-style: none; padding: 0; }
   .laundry-notes ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }

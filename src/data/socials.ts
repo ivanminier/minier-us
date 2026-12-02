@@ -1,11 +1,5 @@
 export const socials = [
   {
-    id: 'instagram',
-    label: 'Instagram',
-    handle: '@ivanminier',
-    href: 'https://www.instagram.com/ivanminier/',
-  },
-  {
     id: 'linkedin',
     label: 'LinkedIn',
     handle: 'ivanminier',
