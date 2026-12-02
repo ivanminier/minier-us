@@ -166,4 +166,12 @@ import { laundryLink } from "../data/laundrylink";
     body { background: #e9edf1; padding: 24px 0; }
     .r1 { box-shadow: 0 6px 30px rgba(0,0,0,0.15); background: #fff; }
   }
+  /* The PDF renders from the fixed 8.5in sheet; on a narrow screen reflow so the HTML
+     view never scrolls horizontally. The print/PDF output is unaffected. */
+  @media screen and (max-width: 840px) {
+    body { padding: 0; }
+    .r1 { width: 100%; min-height: 0; font-size: 12px; padding: 20px 18px; box-shadow: none; }
+    .r1-cols { grid-template-columns: 1fr; gap: 0; }
+    .r1 h1 { font-size: 24px; }
+  }
 </style>
