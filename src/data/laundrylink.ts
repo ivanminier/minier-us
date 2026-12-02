@@ -10,7 +10,7 @@ export const laundryLink = {
   socialImageAlt: "UVM LaundryLink residence hall directory and mobile room tracker.",
   url: "https://uvmlaundry.com/",
   source: "https://github.com/ivanminier/uvm-laundry-link",
-  coverage: { rooms: 44, hallGroups: 30, areas: 4, feeds: 43, publicPages: 55 },
+  coverage: { rooms: 44, hallGroups: 30, areas: 4, washers: 169, dryers: 185, feeds: 43, publicPages: 55 },
   release: {
     date: "November 27, 2026",
     appTests: 55,

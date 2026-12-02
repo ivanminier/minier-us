@@ -114,7 +114,7 @@ body[data-page-theme="contact"] {
 body[data-page-theme="marketing"] {
   --bg: #fbf1ea;
   --ink: #2a211d;
-  --accent: #c0402f;
+  --accent: #a83426;
   --panel: #f3e2d6;
   --body: "Manrope", sans-serif;
   --display: "Space Grotesk", sans-serif;
@@ -1482,7 +1482,7 @@ html[data-theme="dark"] .theme-moon {
     padding-block: 45px;
   }
   .contact-opening h1 {
-    font-size: 3rem;
+    font-size: clamp(2.4rem, 13vw, 3rem);
   }
   .contact-email {
     gap: 1rem;
@@ -1756,6 +1756,9 @@ html[data-theme="dark"] .theme-moon {
 }
 .st-prose {
   max-width: 68ch;
+}
+.st-prose a {
+  overflow-wrap: anywhere;
 }
 .st-prose li {
   margin-bottom: 0.5rem;

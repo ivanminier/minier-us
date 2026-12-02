@@ -74,7 +74,7 @@ export const projects: Project[] = [
     category: "Television software",
     year: "2026",
     status: "in-development",
-    statusLabel: "Submitted for App Review",
+    statusLabel: "Pre-release",
     studio: "tideframe",
     studioLabel: "Tideframe Labs",
     platforms: ["iPhone", "iPad", "Apple TV"],

@@ -17,8 +17,8 @@ const jsonLd = {
 <Base
   title="Digital media & content creation — Ivan Minier"
   theme="marketing"
-  description="Self-produced short-form video with 688.7K cumulative TikTok likes and a video near 1.2M views — and what it taught me about hooks, pacing, and holding an audience's attention."
-  canonical="/marketing/digital-media"
+  description="Self-produced short-form video with 688.7K cumulative TikTok likes and a video near 1.2M views — with lessons in hooks, timing, and editing."
+  canonical="/marketing/digital-media/"
   image="/media/og/digital-media.png"
   imageAlt="Digital media & content creation — 688.7K TikTok likes, a 1.2M-view video, 3.3K followers."
   jsonLd={jsonLd}
@@ -29,160 +29,96 @@ const jsonLd = {
         <a href="/marketing">Marketing</a> <span aria-hidden="true">/</span> Digital media
       </nav>
       <p class="eyebrow">Audience engagement · Short-form video</p>
-      <h1>I learned to hold attention where it's hardest to hold.</h1>
+      <h1>Making short-form video for a growing audience</h1>
       <p class="lede">
-        I started making short-form comedy video in 2021. I filmed, edited, and
-        published everything myself, with no sponsorships or brand deals — and a
-        real audience found it. What stuck with me is the skill underneath the
-        numbers: understanding what makes someone stop, watch, and come back.
+        I began making short-form comedy videos in 2021. I filmed, edited, and
+        published them independently. The audience grew organically, with no
+        sponsorships or brand collaborations.
       </p>
     </header>
 
     <section class="dm-board wrap-wide" aria-labelledby="stats">
-      <h2 id="stats" class="sr-only">Reported statistics</h2>
-      <div class="dm-card dm-primary">
-        <p class="dm-label">TikTok · cumulative likes</p>
-        <p class="dm-figure">{tiktok.likesRounded}</p>
-        <p class="dm-exact">{tiktok.likesExact.toLocaleString("en-US")} likes across my content</p>
-      </div>
-      <div class="dm-card">
-        <p class="dm-label">Top video · views</p>
-        <p class="dm-figure">{tiktok.topVideoViewsRounded}</p>
-        <p class="dm-exact">{tiktok.topVideoViewsExact} views on one video</p>
-      </div>
-      <div class="dm-card">
-        <p class="dm-label">Top video · likes</p>
-        <p class="dm-figure">{tiktok.topVideoLikesRounded}</p>
-        <p class="dm-exact">{tiktok.topVideoLikesToViews} likes-to-views ratio on that video (approximate)</p>
-      </div>
-      <div class="dm-card">
-        <p class="dm-label">TikTok · followers</p>
-        <p class="dm-figure">{tiktok.followersRounded}</p>
-        <p class="dm-exact">{tiktok.followersExact.toLocaleString("en-US")} followers</p>
-      </div>
-      <div class="dm-card">
-        <p class="dm-label">Instagram · followers</p>
-        <p class="dm-figure">{instagram.followersRounded}</p>
-        <p class="dm-exact">{instagram.followersExact.toLocaleString("en-US")} followers · {instagram.use}</p>
+      <header>
+        <h2 id="stats">Audience snapshot</h2>
+        <p class="caption">Platform captures and figures as of {reportedDate}.</p>
+      </header>
+      <div class="dm-platforms">
+        <div class="dm-platform">
+          <h3>TikTok</h3>
+          <dl class="dm-stats">
+            <div><dt>Cumulative likes</dt><dd>{tiktok.likesRounded}</dd></div>
+            <div><dt>Followers</dt><dd>{tiktok.followersExact.toLocaleString("en-US")}</dd></div>
+          </dl>
+          <figure class="dm-capture">
+            <img src="/media/marketing/digital-media/tiktok-profile.webp" width="480" height="117" alt="TikTok profile counter showing 3,364 followers and 688.7K likes." loading="lazy" />
+            <figcaption>TikTok profile counters</figcaption>
+          </figure>
+          <h4>Top video</h4>
+          <dl class="dm-stats">
+            <div><dt>Views</dt><dd>{tiktok.topVideoViewsRounded}</dd></div>
+            <div><dt>Likes</dt><dd>{tiktok.topVideoLikesRounded}</dd></div>
+          </dl>
+          <p class="dm-note">{tiktok.topVideoComments} comments · {tiktok.topVideoSaves} saves · {tiktok.topVideoLikesToViews} likes-to-views ratio</p>
+          <figure class="dm-capture dm-views">
+            <img src="/media/marketing/digital-media/tiktok-views.webp" width="305" height="78" alt="TikTok video view counter showing 1.2 million views." loading="lazy" />
+            <figcaption>View count on the top video</figcaption>
+          </figure>
+        </div>
+        <div class="dm-platform">
+          <h3>Instagram</h3>
+          <dl class="dm-stats">
+            <div><dt>Followers</dt><dd>{instagram.followersExact.toLocaleString("en-US")}</dd></div>
+          </dl>
+          <figure class="dm-capture dm-followers">
+            <img src="/media/marketing/digital-media/instagram-profile.webp" width="209" height="128" alt="Instagram profile counter showing 1,033 followers." loading="lazy" />
+            <figcaption>Instagram profile counter</figcaption>
+          </figure>
+          <h4>Featured post</h4>
+          <dl class="dm-stats">
+            <div><dt>Likes</dt><dd>{instagram.topPostLikes}</dd></div>
+            <div><dt>Comments</dt><dd>{instagram.topPostComments}</dd></div>
+          </dl>
+          <figure class="dm-capture dm-post">
+            <img src="/media/marketing/digital-media/instagram-post.webp" width="368" height="70" alt="Instagram post counters showing 485 likes and 119 comments." loading="lazy" />
+            <figcaption>Engagement on a January 2021 post</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
-    <p class="caption wrap-wide dm-reported">
-      Self-reported figures as of {reportedDate}. Rounded values are shown for
-      display; exact values appear beside them.
-    </p>
 
     <section class="section wrap-wide cs-split" aria-labelledby="transfer">
+      <h2 id="transfer">What short-form video taught me</h2>
       <div>
-        <p class="eyebrow">The real skill</p>
-        <h2 id="transfer">The numbers are a byproduct. The craft is transferable.</h2>
-        <p>
-          A video that reaches {tiktok.topVideoViewsRounded} views isn't luck you
-          can repeat on command, but the instincts behind it carry into any
-          communication work: open with a hook, respect how little time you
-          have, and give people a reason to stay. My content was {tiktok.category},
-          and the active creative window was {tiktok.activeWindow} — short, but
-          it taught a lot.
-        </p>
-        <p>
-          On Instagram, where I've posted since {instagram.startedYear}, growth
-          has been organic and the account is primarily personal, with the
-          strongest posts reaching around 500 likes — supporting evidence of
-          audience engagement and digital familiarity.
-        </p>
+        <p>I learned to get to the premise quickly, cut anything that slowed the joke down, and give the ending enough room to land. Most of my TikTok posting took place over about a month. Instagram, where I’ve posted since {instagram.startedYear}, has remained primarily personal.</p>
+        <a class="text-link" href="/marketing/redstone-hall-council/">See my campus marketing work <span aria-hidden="true">↗</span></a>
       </div>
-      <ul class="cs-list" aria-label="Transferable skills">
-        <li>Short-form video production</li>
-        <li>Writing hooks that earn the next second</li>
-        <li>Comedy, timing, and storytelling</li>
-        <li>Video editing</li>
-        <li>Reading an audience</li>
-        <li>Organic, unpaid engagement</li>
-        <li>Relatable, plain-spoken communication</li>
-      </ul>
-    </section>
-
-    <section class="section wrap-wide cs-takeaway" aria-labelledby="honest">
-      <p class="eyebrow">Said plainly</p>
-      <h2 id="honest">Organic, self-made, and genuinely popular.</h2>
-      <p class="lede">
-        Every view here came from organic personal content I filmed, edited, and
-        published myself — proof I can make something people actually want to
-        watch and share, and carry that instinct into any audience.
-      </p>
-      <a class="text-link" href="/marketing/redstone-hall-council">See campus marketing: Redstone Hall Council <span>↗</span></a>
     </section>
   </article>
 </Base>
 
 <style>
   .cs-hero { padding-block: 64px 40px; }
-  .cs-crumb { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; opacity: 0.8; margin-bottom: 1.6rem; }
+  .cs-crumb { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 1.6rem; }
   .cs-crumb a { color: var(--accent); }
   .cs-hero h1 { max-width: 20ch; }
 
-  .sr-only {
-    position: absolute;
-    width: 1px; height: 1px;
-    padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0);
-    white-space: nowrap; border: 0;
-  }
-  .dm-board {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  .dm-card {
-    padding: 1.6rem;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .dm-primary {
-    grid-column: span 2;
-    background: var(--accent);
-    color: var(--bg);
-  }
-  .dm-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0.75;
-    margin: 0;
-  }
-  .dm-figure {
-    font-family: var(--display);
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    font-weight: 600;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-    margin: 0;
-  }
-  .dm-primary .dm-figure { font-size: clamp(3.4rem, 8vw, 6rem); }
-  .dm-exact { font-size: 0.82rem; line-height: 1.5; opacity: 0.85; margin: 0; }
-  .dm-reported { margin-top: 1.25rem; }
-
-  .cs-split {
-    display: grid;
-    grid-template-columns: 1.4fr 0.6fr;
-    gap: 3rem;
-    align-items: start;
-    border-top: 1px solid var(--line);
-    margin-top: 1rem;
-  }
-  .cs-list { list-style: none; padding: 0; margin: 0; }
-  .cs-list li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; font-weight: 500; }
-  .cs-list li::before { content: "→ "; color: var(--accent); }
-  .cs-takeaway { border-top: 1px solid var(--line); }
-
-  @media (max-width: 860px) {
-    .dm-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .dm-primary { grid-column: span 2; }
-    .cs-split { grid-template-columns: 1fr; gap: 2rem; }
+  .dm-board { padding-block: 2rem 3rem; }
+  .dm-board > header { padding-bottom: 1rem; }
+  .dm-platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .dm-platform { min-width: 0; background: var(--panel); padding: clamp(1rem, 3vw, 2rem); border-top: 3px solid var(--accent); }
+  .dm-platform h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+  .dm-platform h4 { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.75rem; }
+  .dm-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .dm-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .dm-stats dd { margin: 0; font-family: var(--display); font-size: clamp(1.8rem, 4vw, 3.3rem); line-height: 1.15; }
+  .dm-stats dt, .dm-note { font-size: .85rem; }
+  .dm-capture { margin: 1rem 0 0; }
+  .dm-capture img { display: block; width: min(100%, 350px); height: auto; }
+  .dm-views img { max-width: 220px; }
+  .dm-followers img { max-width: 117px; }
+  .dm-post img { max-width: 250px; }
+  .cs-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem; border-top: 1px solid var(--line); }
+  @media (max-width: 740px) {
+    .dm-platforms, .cs-split { grid-template-columns: 1fr; }
   }
 </style>

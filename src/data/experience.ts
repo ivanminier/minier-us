@@ -6,8 +6,7 @@
  * a fact that conflicts with the older résumé, the brief wins and the conflict is noted.
  *
  * Deliberately NOT published here: home address, personal phone number, and the Dscout
- * earnings figure — all private. Degree wording follows the official UVM degree
- * (B.S. in Community Development & Applied Economics, concentration in Public Communication).
+ * earnings figure — all private.
  */
 export const education = {
   school: "University of Vermont",
@@ -124,10 +123,10 @@ export const capabilities = [
   },
   {
     title: "Digital products & technology",
-    text: "Product definition, interface design, information architecture, Xcode, AI-assisted development, testing, and iteration. I direct and review the work; I do not claim conventional hand-coded software engineering.",
+    text: "Product definition, interface design, information architecture, Xcode, AI-assisted development, testing, and iteration. I direct and review the work.",
   },
   {
     title: "Housing & development studies",
-    text: "Independent housing feasibility research, directing AI-assisted schematic floor plans and test fits, and reading conceptual development models (Excel); self-directed, not professional practice.",
+    text: "Independent housing feasibility research, directing AI-assisted schematic floor plans and test fits, and interpreting conceptual development models in Excel.",
   },
 ];
