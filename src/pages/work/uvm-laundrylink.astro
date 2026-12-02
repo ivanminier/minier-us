@@ -214,6 +214,7 @@ const flyers = [
   .laundry-flyers { display: grid; grid-template-columns: repeat(2, minmax(0, 370px)); gap: 2rem; align-items: start; }
   .laundry-flyers figure { margin: 0; }
   .laundry-flyers :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .laundry-flyers :global(.zoom-label) { inset-block: .5rem auto; }
   @media (max-width: 600px) { .laundry-flyers { grid-template-columns: minmax(0, 370px); } }
   .laundry-notes { border-top: 1px solid var(--line); }
   .laundry-notes ul, .laundry-resources { list-style: none; padding: 0; }
