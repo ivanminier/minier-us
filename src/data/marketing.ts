@@ -19,8 +19,8 @@ export const digitalMedia = {
     topVideoViewsExact: "~1.2 million",
     topVideoLikesExact: 153000,
     topVideoLikesRounded: "153K",
-    /** 153,000 ÷ ~1,200,000 ≈ 12.75%. A likes-to-views ratio on one video, not an overall engagement rate. */
-    topVideoLikesToViews: "≈12.75%",
+    /** 153,000 ÷ ~1,200,000 ≈ 13%. A likes-to-views ratio on one video, not an overall engagement rate. */
+    topVideoLikesToViews: "≈13%",
     startedYear: 2021,
     activeWindow: "about one month of active posting",
     category: "comedy and relatable short-form video",
@@ -143,6 +143,16 @@ export const marketingProjects: MarketingProject[] = [
     blurb:
       "Branding, student-focused messaging, and a promotional flyer for an independent campus utility that covers 44 laundry rooms.",
     metrics: [{ value: "44", label: "laundry rooms covered" }],
+    strength: "branding",
+  },
+  {
+    slug: "tideframe-brand",
+    href: "/work/tideframe-brand",
+    title: "Tideframe Labs brand",
+    kicker: "Brand identity & entrepreneurship",
+    blurb:
+      "The studio brand I built around four products: a mark, an app-icon family, and a color and type system that ties them together.",
+    metrics: [{ value: "4", label: "product identities" }],
     strength: "branding",
   },
 ];

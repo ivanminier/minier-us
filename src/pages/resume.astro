@@ -33,11 +33,11 @@ import { trinityFigures as F } from "../data/trinity";
         </p>
       </div>
       <div class="actions">
-        <button class="btn" type="button" data-print>
-          Print / Save PDF
-        </button>
-        <a class="btn btn-ghost" href="/ivan-minier-resume.pdf" download>
-          Download PDF ↓
+        <a class="btn" href="/ivan-minier-resume.pdf" download>
+          Download résumé · 1 page ↓
+        </a>
+        <a class="btn btn-ghost" href="/ivan-minier-resume-cv.pdf" download>
+          Extended CV · PDF ↓
         </a>
       </div>
     </header>
@@ -50,7 +50,7 @@ import { trinityFigures as F } from "../data/trinity";
             <p>
               {education.degree}
               <br />
-              {education.concentration}
+              {education.department}
               <br />
               {education.college}
               <br />
@@ -88,7 +88,7 @@ import { trinityFigures as F } from "../data/trinity";
               </li>
               <li>
                 <strong>Same Minute:</strong> released focus timer with solo
-                and shared sessions on iPhone, iPad, and Apple Watch.
+                and shared sessions on iPhone, iPad, Mac, and Apple Watch.
               </li>
               <li>
                 <strong>Lineup:</strong> television player and organizer for
@@ -200,9 +200,7 @@ import { trinityFigures as F } from "../data/trinity";
       </aside>
     </div>
     <p class="resume-note">
-      Reviewed December 2026. Self-reported figures (including social statistics)
-      are reported as of {reportedDate}. The Accounting Club role is shown
-      without dates because available records conflict.
+      Social statistics are self-reported as of {reportedDate}.
     </p>
   </article>
   <script>

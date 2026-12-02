@@ -11,9 +11,12 @@
  */
 export const education = {
   school: "University of Vermont",
-  degree: "B.S. in Community Development & Applied Economics",
+  // Official UVM program: B.S. in Public Communication, a major in the Department of Community
+  // Development & Applied Economics (CDAE), College of Agriculture & Life Sciences
+  // (catalogue.uvm.edu). Transfer into Public Communication is complete. The specific
+  // concentration within the major is not published because it is not independently verified.
+  degree: "B.S. in Public Communication",
   program: "Public Communication",
-  concentration: "Concentration in Public Communication",
   college: "College of Agriculture & Life Sciences",
   department: "Community Development & Applied Economics (CDAE)",
   date: "Expected May 2028",
@@ -23,17 +26,12 @@ export const education = {
   prior: "Previously studied Business Administration & Marketing",
 };
 
-/**
- * South Burlington High School. Honors are confirmed in the December 2026 brief.
- * Graduation year is inferred from the confirmed August 2023 start at UVM and should be
- * confirmed against a transcript; the languages tied to the Seal of Biliteracy are not
- * documented and are therefore not named.
- */
+/** South Burlington High School. Graduation and honors personally confirmed (December 2026). */
 export const highSchool = {
   school: "South Burlington High School",
   location: "South Burlington, Vermont",
-  date: "2023",
-  honors: ["Graduated magna cum laude", "Earned the Seal of Biliteracy (senior year)"],
+  date: "June 2023",
+  honors: ["Graduated magna cum laude", "Seal of Biliteracy in Spanish"],
 };
 
 export const experience = [
@@ -63,27 +61,21 @@ export const experience = [
     group: "Leadership",
     organization: "Redstone Hall Council · University of Vermont",
     role: "Co-Head of Marketing",
-    // Start confirmed in the December 2026 brief (August 2023). The May 2024 end is from the
-    // October 2026 résumé record; the brief lists the end date as not yet confirmed.
     date: "August 2023–May 2024",
     details: [
-      "Led high-energy, in-person outreach for the Candygrams campaign, helping generate roughly 100 student sign-ups in a single hour of tabling outside a campus dining hall.",
-      "Supported planning, promotion, entertainment coordination, and activities for Redstock, a campus event attended by more than 500 people.",
-      "Designed the Hall Council logo, posters, promotional graphics, and social media content in Canva.",
+      "Led in-person outreach for the Candygrams campaign, helping generate approximately 100 student sign-ups in one hour.",
+      "Supported Redstock, a campus event with more than 500 attendees, assisting with planning, music, entertainment, food, activities, and promotion.",
+      "Designed the Hall Council logo in Canva and created promotional posters, social media graphics, and other communications materials.",
     ],
   },
   {
     group: "Leadership",
     organization: "Accounting Club · University of Vermont",
     role: "Co-Head of Marketing",
-    // Date range intentionally omitted: the October 2026 résumé lists "September 2025–Present",
-    // which the December 2026 brief says is incorrect, and the brief's own recollection
-    // (≈September to ≈April 2025) is internally inconsistent. Published as a past role without
-    // a range until a record resolves it. See the unresolved-items report.
-    date: "Former role",
+    date: "September 2025–April 2026",
     details: [
-      "Designed the club logo and communications posters, assisted with Instagram, and supported student sign-ups.",
-      "Attended meetings and helped with a small number of events as part of a modest leadership commitment.",
+      "Designed the organization's logo and created promotional posters and communications materials.",
+      "Assisted with Instagram content and supported student recruitment and sign-ups; attended meetings and helped with organizational activities.",
     ],
   },
   {

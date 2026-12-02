@@ -62,7 +62,8 @@ import { marketingProjects } from "../../data/marketing";
       <WorkCard slug="trinity-redistricting" featured />
     </div>
     <div class="st-next" style="margin-top:1.5rem">
-      <div class="st-card"><strong>In progress: residential design studies</strong><p>Room and suite layouts, building test fits, and exploratory development analysis extending the Trinity proposal. Not yet published; under review.</p></div>
+      <a href="/studies"><strong>Trinity Residential Design Studies ↗</strong><span>Schematic floor plans, whole-building test fits, and a development model</span></a>
+      <a href="/portfolio/trinity"><strong>Portfolio presentation ↗</strong><span>A concise, admissions-style summary of the Trinity work</span></a>
     </div>
   </section>
 
@@ -79,7 +80,10 @@ import { marketingProjects } from "../../data/marketing";
   <section class="wrap-wide work-group" aria-labelledby="g-software">
     <div class="work-group-head">
       <h2 id="g-software">Tideframe Labs</h2>
-      <p>Apple apps I design, build, and ship through my independent software studio.</p>
+      <p>
+        Apple apps I design, build, and ship through my independent software
+        studio. See the <a href="/work/tideframe-brand">brand identity &amp; entrepreneurship case study ↗</a>.
+      </p>
     </div>
     <div class="work-index">
       {featuredProjects.filter((project) => project.studio === "tideframe").map((project) => (
