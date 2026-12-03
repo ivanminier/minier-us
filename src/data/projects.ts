@@ -80,7 +80,7 @@ export const projects: Project[] = [
     studio: "tideframe",
     studioLabel: "Tideframe Labs",
     platforms: ["Apple TV"],
-    platformsNote: "iPhone and iPad have been submitted for App Review. The Mac app is in development.",
+    platformsNote: "The iPhone, iPad, and Mac builds have been submitted for App Review.",
     creator: "Ivan Minier",
     role: "Creator — product, interface, and engineering",
     officialHome: {
