@@ -66,6 +66,8 @@ export interface Project {
   nextSlug: string;
 }
 
+export const lineupAppStoreUrl = "https://apps.apple.com/us/app/lineup-by-tideframe/id6838103657";
+
 export const projects: Project[] = [
   {
     slug: "lineup",
@@ -73,11 +75,12 @@ export const projects: Project[] = [
     shortName: "Lineup",
     category: "Television software",
     year: "2026",
-    status: "in-development",
-    statusLabel: "Pre-release",
+    status: "available",
+    statusLabel: "On the App Store",
     studio: "tideframe",
     studioLabel: "Tideframe Labs",
-    platforms: ["iPhone", "iPad", "Apple TV"],
+    platforms: ["Apple TV"],
+    platformsNote: "iPhone and iPad have been submitted for App Review. The Mac app is in development.",
     creator: "Ivan Minier",
     role: "Creator — product, interface, and engineering",
     officialHome: {
@@ -88,7 +91,7 @@ export const projects: Project[] = [
     oneLiner:
       "Your provider gives you channels. Lineup turns them into television.",
     summary:
-      "Lineup organizes user-supplied Xtream and M3U sources into live TV, movies, series, and a program guide. It brings profiles, saved collections, and playback diagnostics to iPhone, iPad, and Apple TV.",
+      "Lineup organizes user-supplied Xtream and M3U sources into live TV, movies, series, and a program guide. It brings profiles, saved collections, and playback diagnostics to Apple TV.",
     href: "/work/lineup",
     accent: "#1f8a6e",
     theme: "cinematic",
@@ -103,6 +106,7 @@ export const projects: Project[] = [
       { ...lineupMedia.duo, presentation: "screen" },
     ],
     links: [
+      { label: "Get Lineup for Apple TV", href: lineupAppStoreUrl, external: true },
       {
         label: "Lineup on Tideframe Labs",
         href: "https://tideframelabs.com/lineup",

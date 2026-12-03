@@ -4,7 +4,7 @@ import { projects } from "../../data/projects";
 import { site } from "../../data/site";
 
 const products = projects.filter((p) => p.studio === "tideframe");
-// Ordered the way the studio presents them: released first, then in review.
+// Ordered to match the studio’s product showcase.
 const order = ["modeboard", "rental-record", "same-minute", "lineup"];
 const lineup = order
   .map((slug) => products.find((p) => p.slug === slug))
@@ -31,7 +31,7 @@ const jsonLd = {
 <Base
   title="Tideframe Labs — brand & entrepreneurship — Ivan Minier"
   theme="studio"
-  description="The brand identity and founding story of Tideframe Labs: a studio mark, an app-icon system, a color and type system, and four products I took from idea to the App Store."
+  description="The brand identity and founding story of Tideframe Labs: a studio mark, an app-icon system, a color and type system, and four released products for Apple platforms."
   canonical="/work/tideframe-brand/"
   image="/media/og/tideframe-brand.png"
   imageAlt="Tideframe Labs — one studio brand across four Apple-platform products."
@@ -54,7 +54,7 @@ const jsonLd = {
       <dl class="cs-facts">
         <div><dt>Founder</dt><dd>Ivan Minier</dd></div>
         <div><dt>Founded</dt><dd>August 2026</dd></div>
-        <div><dt>Products</dt><dd>3 released · 1 in pre-release</dd></div>
+        <div><dt>Products</dt><dd>4 released</dd></div>
         <div><dt>My role</dt><dd>Brand, product, interface, release</dd></div>
       </dl>
       <p class="caption">

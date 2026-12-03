@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import ProjectMedia from "../../components/ProjectMedia.astro";
 import NextProject from "../../components/NextProject.astro";
 import m from "../../data/lineup-current-media.json";
-import { getProject } from "../../data/projects";
+import { getProject, lineupAppStoreUrl } from "../../data/projects";
 const project = getProject("lineup")!;
 ---
 
@@ -134,9 +134,10 @@ const project = getProject("lineup")!;
     <div>
       <h2>Lineup 1.0.</h2>
       <p>
-        Lineup 1.0 is in pre-release for iPhone, iPad, and Apple TV. I submitted builds to Apple for review.
+        Lineup 1.0 is available on the App Store for Apple TV and requires tvOS 18 or later. {project.platformsNote}
       </p>
-      <a class="btn" href={project.officialHome!.href}>
+      <a class="btn" href={lineupAppStoreUrl}>Get Lineup for Apple TV ↗</a>
+      <a class="text-link" href={project.officialHome!.href}>
         Lineup at Tideframe Labs ↗
       </a>
     </div>
